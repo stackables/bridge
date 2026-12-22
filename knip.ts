@@ -53,6 +53,11 @@ const config: KnipConfig = {
       // The production run does not follow package.json scripts, so build.mjs is listed too.
       entry: ["src/extension.ts!", "src/server.ts!", ...(production ? ["build.mjs!"] : [])],
     },
+    "packages/playground": {
+      // api/tsconfig.json loads it through `types` for the Worker's globals (KVNamespace,
+      // ExportedHandler); no tsconfig or script type-checks api/, so knip no longer sees it.
+      ignoreDependencies: ["@cloudflare/workers-types"],
+    },
     "packages/docs-site": {
       // wrangler is a devDependency run by the package scripts.
       ignoreBinaries: production ? ["wrangler"] : [],
