@@ -40,7 +40,7 @@ jobs:
           git clean -fd
 
       - name: Create and publish versions
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           publish-script: pnpm ci:publish
           create-github-releases: true
